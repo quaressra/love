@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+
+
+
+
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalp Yakalama</title>
+  <style>
+    body {
+      margin: 0;
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    canvas {
+      border-radius: 16px;
+      background: #111;
+      touch-action: none;
+    }
+
+    #score {
+      margin: 12px 0;
+      font-size: 20px;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 20px;
+      background: pink;
+      color: #111;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="score">❤️ 0</div>
+  <canvas id="game" width="360" height="600"></canvas>
+  <button onclick="location.href='index.html'">← Geri</button>
+
+  <script>
+    const canvas = document.getElementById("game");
+    const ctx = canvas.getContext("2d");
+ 
+    document.getElementById("heartPolaroid").onclick = () => {
+  window.location.href = "heart.html";
+};
+
+
+
+    let score = 0;
+
+    const catcher = {
+      x: canvas.width / 2 - 40,
+      y: canvas.height - 50,
+      w: 80,
+      h: 15,
+      speed: 6
+    };
+
+    const hearts = [];
+
+    function spawnHeart() {
+      hearts.push({
+        x: Math.random() * (canvas.width - 20) + 10,
+        y: -20,
+        r: 10,
+        speed: 2 + Math.random() * 2
+      });
+    }
+
+    setInterval(spawnHeart, 900);
+
+    // Mobil kontrol
+    canvas.addEventListener("touchmove", e => {
+      const rect = canvas.getBoundingClientRect();
+      catcher.x = e.touches[0].clientX - rect.left - catcher.w / 2;
+    });
+
+    // PC kontrol
+    let left = false, right = false;
+    document.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") left = true;
+      if (e.key === "ArrowRight") right = true;
+    });
+    document.addEventListener("keyup", e => {
+      if (e.key === "ArrowLeft") left = false;
+      if (e.key === "ArrowRight") right = false;
+    });
+
+    function loop() {
+      ctx.fillStyle = "#111";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // hareket
+      if (left) catcher.x -= catcher.speed;
+      if (right) catcher.x += catcher.speed;
+      catcher.x = Math.max(0, Math.min(canvas.width - catcher.w, catcher.x));
+
+      // catcher
+      ctx.fillStyle = "pink";
+      ctx.fillRect(catcher.x, catcher.y, catcher.w, catcher.h);
+
+      // kalpler
+      for (let i = hearts.length - 1; i >= 0; i--) {
+        const h = hearts[i];
+        h.y += h.speed;
+
+        ctx.fillStyle = "red";
+        ctx.beginPath();
+        ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // yakalama
+        if (
+          h.y + h.r > catcher.y &&
+          h.x > catcher.x &&
+          h.x < catcher.x + catcher.w
+        ) {
+          score++;
+          document.getElementById("score").textContent = `❤️ ${score}`;
+          hearts.splice(i, 1);
+        } else if (h.y > canvas.height + 20) {
+          hearts.splice(i, 1);
+        }
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+  </script>
+
+</body>
+</html>

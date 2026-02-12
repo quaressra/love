@@ -1,0 +1,89 @@
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  background: radial-gradient(circle at top, #1b2735, #090a0f);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+button {
+  margin-top: 20px;
+  padding: 14px 24px;
+  font-size: 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+
+.hidden { display: none; }
+
+.polaroid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 150px);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.polaroid {
+  height: 140px;
+  background: white;
+  color: black; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+}
+.polaroid {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.polaroid:hover { transform: scale(1.05); }
+
+.polaroid-container.has-selection .polaroid:not(.selected) {
+  filter: blur(3px);
+  opacity: 0.5;
+  transform: scale(0.9);
+}
+
+.polaroid.selected {
+  transform: scale(1.15) rotate(-2deg);
+  filter: none;
+  opacity: 1;
+  box-shadow: 0 15px 30px rgba(255,255,255,0.4);
+}
+
+.start-text {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #ffdee9;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.start-text.visible { opacity: 1; }
+
+.game-screen {
+  position: relative;
+  width: 360px;
+  height: 640px;
+  background: url("./yıldız.png");
+  margin-top: 20px;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#flappyScore {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 24px;
+  font-weight: bold;
+  color: #fff;
+  text-shadow: 2px 2px 4px #000;
+}
